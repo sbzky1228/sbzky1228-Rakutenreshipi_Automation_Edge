@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-楽天レシピ自動投稿ツール（Python + Selenium + Microsoft Edge）。`.env` の `base_folder_path`（投稿素材）配下のレシピフォルダ（写真＋recipe.yaml、無ければ recipe.txt）のうち、PostgreSQL の投稿履歴 `post_history` に楽天レシピの記録が無いものを公開申請し、投稿URLとともに記録する。**フォルダは移動しない**（すべて投稿素材に置いたまま）。前回から一定日数たっていれば pg_dump でDBをバックアップする。仕様・セットアップは README.md を参照。recipe.txt は兄弟ツール `../Get_RecipeInfo_from_ChatGPT` が作る（■見出し形式。recipe.yaml を作るようにする改修は別セッションで行う）。
+楽天レシピ自動投稿ツール（Python + Selenium + Microsoft Edge）。`.env` の `base_folder_path`（投稿素材）配下のレシピフォルダ（写真＋recipe.yaml、無ければ recipe.txt）のうち、PostgreSQL の投稿履歴 `post_history` に楽天レシピの記録が無いものを公開申請し、投稿URLとともに記録する。**フォルダは移動しない**（すべて投稿素材に置いたまま）。前回から一定日数たっていれば pg_dump でDBをバックアップする。仕様・セットアップは README.md を参照。recipe.yaml は兄弟ツール Get_RecipeInfo_from_ClaudeCode（フォルダは `../Get_RecipeInfo_from_ChatGPT`、旧名のまま）が写真から Claude Code で作る。向こうの `recipe_generator/recipes/model.py` は `recipes/model.py` のコピー、`recipe_generator/rakuten/rules.py` の `MAX_LENGTHS` は `rakuten/convert.py` と同じ値なので、変えたら向こうにも反映する（向こうのテストで不一致を検出する）。
 
 ## 処理の流れとモジュール
 
